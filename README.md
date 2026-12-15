@@ -3,6 +3,10 @@
 [![CI](https://github.com/vivekasokan-sec/gha-permission-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/vivekasokan-sec/gha-permission-audit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/vivekasokan-sec/gha-permission-audit/blob/main/LICENSE)
 
+![Lab terminal on viveka-lab](docs/demo/viveka-lab.svg)
+
+The text file is [docs/sample-output/changed-files.txt](docs/sample-output/changed-files.txt). The recording is [docs/demo/viveka-lab.cast](docs/demo/viveka-lab.cast).
+
 Reads GitHub Actions workflow files and reports the token [permissions](docs/explained/permissions.md) and [pin](docs/explained/pinning.md) settings you can change in the file.
 
 Authorized use: only run this tool against systems and code you own or are explicitly authorized to assess.
@@ -71,10 +75,6 @@ The same finding, saved from the synthetic tag file:
 samples/labelled/vulnerable/changed-files-tag.yml:12:9: high: GHA-PIN-001: tj-actions/changed-files@v45.0.7 is pinned to a branch or tag. Tags and branches can move. Pin a full 40-character commit SHA. Onboarding this workflow to .github/workflows/actions.lock is the alternative GitHub documents for step actions.
   fix: Pin the ref to a full commit SHA, pin the image to a sha256 digest, or onboard the workflow to .github/workflows/actions.lock.
 ```
-
-![Lab terminal on viveka-lab](docs/demo/viveka-lab.svg)
-
-The text file is [docs/sample-output/changed-files.txt](docs/sample-output/changed-files.txt). The recording is [docs/demo/viveka-lab.cast](docs/demo/viveka-lab.cast).
 
 | ID | Default | What it reports |
 | --- | --- | --- |
