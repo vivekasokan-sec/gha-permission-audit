@@ -1,0 +1,19 @@
+name: Example
+description: Run gha-permission-audit from a composite action. Inputs go through env.
+inputs:
+  path:
+    description: File or directory to audit
+    required: false
+    default: .
+  fail-on:
+    description: Lowest severity that fails the step
+    required: false
+    default: high
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        AUDIT_PATH: ${{ inputs.path }}
+        AUDIT_FAIL_ON: ${{ inputs.fail-on }}
+      run: python -m gha_permission_audit --fail-on "$AUDIT_FAIL_ON" "$AUDIT_PATH"

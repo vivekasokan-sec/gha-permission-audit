@@ -1,0 +1,10 @@
+name: issue comment checkout
+on: issue_comment
+permissions: {}
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh pr checkout "$NUMBER"

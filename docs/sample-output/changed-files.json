@@ -1,0 +1,50 @@
+{
+  "tool": {
+    "name": "gha-permission-audit",
+    "version": "0.1.1"
+  },
+  "findings": [
+    {
+      "rule_id": "GHA-PIN-001",
+      "severity": "high",
+      "message": "tj-actions/changed-files@v45.0.7 is pinned to a branch or tag. Tags and branches can move. Pin a full 40-character commit SHA. Onboarding this workflow to .github/workflows/actions.lock is the alternative GitHub documents for step actions.",
+      "path": "samples/labelled/vulnerable/changed-files-tag.yml",
+      "line": 12,
+      "column": 9,
+      "job_id": "changed",
+      "fix": "Pin the ref to a full commit SHA, pin the image to a sha256 digest, or onboard the workflow to .github/workflows/actions.lock.",
+      "rationale": "A tag or branch can be moved to a different commit, including by someone who compromises the action repository. GitHub's guidance is a full 40-character commit SHA, or a sha256 digest for a container. A workflow dependency lockfile covers step actions in workflows it lists, and does not cover reusable workflows.",
+      "suggestion": null,
+      "docs": [
+        "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions",
+        "https://docs.github.com/en/actions/reference/security/secure-use#creating-a-workflow-dependency-lockfile"
+      ],
+      "cwe": [
+        "CWE-494",
+        "CWE-829"
+      ],
+      "owasp": [
+        "CICD-SEC-9"
+      ],
+      "attack": [
+        "T1195.001"
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "path": "samples/labelled/vulnerable/changed-files-tag.yml",
+      "job_id": "changed",
+      "confidence": "partial",
+      "permissions": {
+        "contents": "read"
+      },
+      "reasons": [
+        "actions/checkout reads the repository (contents: read) unless a different token or ssh-key is supplied."
+      ],
+      "unknown_steps": [
+        "tj-actions/changed-files@v45.0.7"
+      ]
+    }
+  ]
+}

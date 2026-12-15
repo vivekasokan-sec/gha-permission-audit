@@ -1,0 +1,7 @@
+name: reusable write
+on: push
+permissions:
+  contents: write
+jobs:
+  call:
+    uses: vivekasokan-sec/gha-permission-audit/.github/workflows/called.yml@0123456789abcdef0123456789abcdef01234567

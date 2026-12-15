@@ -1,0 +1,319 @@
+{
+  "description": "Labelled workflows used to measure detection and false positives. expect is the minimum count for that rule. A clean file expects nothing.",
+  "files": [
+    {
+      "path": "clean/attest.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/boolean-expressions.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/cache-mode-read.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/composite-env-input/action.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/docker-action-dockerfile/action.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/docker-digest.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/empty-permissions-checkout.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/env-injection.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/explicit-reusable-secrets.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/git-push-contents-write.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/job-overrides-workflow-write.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/labeler-pull-request-target.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/least-privilege-test.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/locked-tag/.github/workflows/ci.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/oidc-aws.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/pull-request-ci.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/pull-request-target-base-only.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/read-all.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/secrets-via-env.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/self-hosted-on-push.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/sha-with-comment.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/stale-delete-branch.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/suppressed-pin.yml",
+      "expect": {}
+    },
+    {
+      "path": "clean/upload-artifact.yml",
+      "expect": {}
+    },
+    {
+      "path": "vulnerable/actions-write-with-upload.yml",
+      "expect": {
+        "GHA-PERM-005": 1
+      }
+    },
+    {
+      "path": "vulnerable/allow-unsafe-pr-checkout.yml",
+      "expect": {
+        "GHA-CHK-003": 1
+      }
+    },
+    {
+      "path": "vulnerable/bad-suppression.yml",
+      "expect": {
+        "GHA-PIN-001": 1,
+        "GHA-SUP-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/cache-mode-write-pr-target.yml",
+      "expect": {
+        "GHA-CACHE-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/changed-files-tag.yml",
+      "expect": {
+        "GHA-PIN-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/checkout-head-no-followup.yml",
+      "expect": {
+        "GHA-CHK-002": 1
+      }
+    },
+    {
+      "path": "vulnerable/composite-input-injection/action.yml",
+      "expect": {
+        "GHA-INJ-002": 1
+      }
+    },
+    {
+      "path": "vulnerable/contents-write-unused.yml",
+      "expect": {
+        "GHA-PERM-003": 1
+      }
+    },
+    {
+      "path": "vulnerable/docker-action-tag/action.yml",
+      "expect": {
+        "GHA-PIN-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/docker-tag.yml",
+      "expect": {
+        "GHA-PIN-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/github-script-injection.yml",
+      "expect": {
+        "GHA-INJ-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/id-token-unused.yml",
+      "expect": {
+        "GHA-PERM-004": 1
+      }
+    },
+    {
+      "path": "vulnerable/inherited-contents-write.yml",
+      "expect": {
+        "GHA-PERM-003": 1
+      }
+    },
+    {
+      "path": "vulnerable/invalid-permission-scope.yml",
+      "expect": {
+        "GHA-PERM-009": 2
+      }
+    },
+    {
+      "path": "vulnerable/invalid-yaml.yml",
+      "expect": {
+        "GHA-PARSE-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/issue-comment-checkout.yml",
+      "expect": {
+        "GHA-CHK-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/labeler-issues-write.yml",
+      "expect": {
+        "GHA-PERM-005": 1
+      }
+    },
+    {
+      "path": "vulnerable/lockfile-reusable/.github/workflows/caller.yml",
+      "expect": {
+        "GHA-PIN-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/missing-permissions.yml",
+      "expect": {
+        "GHA-PERM-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/packages-write-unused.yml",
+      "expect": {
+        "GHA-PERM-005": 1
+      }
+    },
+    {
+      "path": "vulnerable/pr-target-head-checkout.yml",
+      "expect": {
+        "GHA-CHK-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/pr-target-merge-ref.yml",
+      "expect": {
+        "GHA-CHK-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/pr-target-same-repo-guard.yml",
+      "expect": {
+        "GHA-CHK-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/script-injection-head-ref.yml",
+      "expect": {
+        "GHA-INJ-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/script-injection-title.yml",
+      "expect": {
+        "GHA-INJ-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/secret-in-run-pr-target.yml",
+      "expect": {
+        "GHA-SEC-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/secret-in-run.yml",
+      "expect": {
+        "GHA-SEC-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/secrets-inherit-pr-target.yml",
+      "expect": {
+        "GHA-SEC-004": 1
+      }
+    },
+    {
+      "path": "vulnerable/secrets-with-untrusted-checkout.yml",
+      "expect": {
+        "GHA-CHK-001": 1,
+        "GHA-SEC-003": 1
+      }
+    },
+    {
+      "path": "vulnerable/self-hosted-pull-request.yml",
+      "expect": {
+        "GHA-RUN-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/short-sha.yml",
+      "expect": {
+        "GHA-PIN-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/tojson-secrets.yml",
+      "expect": {
+        "GHA-SEC-002": 1
+      }
+    },
+    {
+      "path": "vulnerable/unpinned-tag.yml",
+      "expect": {
+        "GHA-PIN-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/workflow-run-download-artifact.yml",
+      "expect": {
+        "GHA-CHK-004": 1
+      }
+    },
+    {
+      "path": "vulnerable/workflow-run-head-sha.yml",
+      "expect": {
+        "GHA-CHK-001": 1
+      }
+    },
+    {
+      "path": "vulnerable/write-all.yml",
+      "expect": {
+        "GHA-PERM-002": 1
+      }
+    }
+  ]
+}

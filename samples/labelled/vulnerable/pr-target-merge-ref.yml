@@ -1,0 +1,11 @@
+name: merge ref
+on: pull_request_target
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+      - run: npm test

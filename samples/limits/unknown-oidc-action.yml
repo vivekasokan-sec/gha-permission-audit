@@ -1,0 +1,11 @@
+name: custom oidc
+on: push
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  login:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - uses: vivekasokan-sec/custom-oidc-login@0123456789abcdef0123456789abcdef01234567

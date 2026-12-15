@@ -1,0 +1,12 @@
+name: job override
+on: push
+permissions:
+  contents: write
+jobs:
+  test:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - run: python -m pytest

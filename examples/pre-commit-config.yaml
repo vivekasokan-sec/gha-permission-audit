@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: gha-permission-audit
+        name: gha-permission-audit
+        entry: python -m gha_permission_audit
+        language: system
+        args: ["--fail-on", "high"]
+        files: '(\.github/workflows/.*\.(yml|yaml)$)|(^|/)action\.ya?ml$'
+        pass_filenames: true

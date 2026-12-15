@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15",
+  "findings_by_rule": {
+    "GHA-CHK-001": 2,
+    "GHA-CHK-004": 13,
+    "GHA-PERM-001": 170,
+    "GHA-PERM-004": 1,
+    "GHA-PERM-005": 4,
+    "GHA-PERM-009": 1,
+    "GHA-PIN-001": 911,
+    "GHA-RUN-001": 1,
+    "GHA-SEC-001": 17,
+    "GHA-SEC-004": 41
+  },
+  "findings_total": 1161,
+  "pin_false_positives": 0,
+  "pin_findings": 911,
+  "pin_findings_unmatched": 0,
+  "pin_full_sha": 3400,
+  "pin_misses": 0,
+  "pin_ref_kinds": {
+    "docker-digest": 3,
+    "docker-tag": 2,
+    "full-sha": 3397,
+    "missing-ref": 204,
+    "name": 98,
+    "tag-like": 1019
+  },
+  "pin_suppressed": 0,
+  "pin_unpinned": 911,
+  "pin_uses": 4723,
+  "pin_waived_by_lockfile": 412,
+  "repos_scanned": 50,
+  "scope": "workflow files under .github/workflows only",
+  "workflow_files": 743
+}

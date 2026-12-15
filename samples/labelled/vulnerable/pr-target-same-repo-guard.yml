@@ -1,0 +1,12 @@
+name: same repo guard
+on: pull_request_target
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: make test

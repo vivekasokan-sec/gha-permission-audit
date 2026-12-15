@@ -1,0 +1,5 @@
+name: Example
+description: Local Dockerfile, no registry pin required
+runs:
+  using: docker
+  image: Dockerfile

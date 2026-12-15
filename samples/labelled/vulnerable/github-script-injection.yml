@@ -1,0 +1,10 @@
+name: github script
+on: pull_request
+permissions: {}
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@0123456789abcdef0123456789abcdef01234567
+        with:
+          script: console.log('${{ github.event.pull_request.title }}')

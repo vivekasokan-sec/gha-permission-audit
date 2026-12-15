@@ -1,0 +1,13 @@
+name: Example
+description: Pass a composite input through the environment
+inputs:
+  name:
+    description: Example name
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        EXAMPLE_NAME: ${{ inputs.name }}
+      run: echo "$EXAMPLE_NAME"

@@ -1,0 +1,2 @@
+samples/labelled/vulnerable/changed-files-tag.yml:12:9: high: GHA-PIN-001: tj-actions/changed-files@v45.0.7 is pinned to a branch or tag. Tags and branches can move. Pin a full 40-character commit SHA. Onboarding this workflow to .github/workflows/actions.lock is the alternative GitHub documents for step actions.
+  fix: Pin the ref to a full commit SHA, pin the image to a sha256 digest, or onboard the workflow to .github/workflows/actions.lock.

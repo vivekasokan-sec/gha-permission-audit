@@ -1,0 +1,54 @@
+name: viveka-lab
+
+services:
+  viveka-web:
+    image: public.ecr.aws/docker/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+    hostname: VIVEKA-WEB
+    container_name: viveka-web
+    command:
+      - python
+      - -m
+      - http.server
+      - "8080"
+      - --bind
+      - 0.0.0.0
+      - --directory
+      - /srv/workflows
+    volumes:
+      - ./planted/web:/srv/workflows:ro
+    networks:
+      - viveka
+
+  viveka-cl1:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: viveka-lab:0.1.1
+    hostname: VIVEKA-CL1
+    container_name: viveka-cl1
+    working_dir: /home/viveka
+    depends_on:
+      - viveka-web
+    networks:
+      - viveka
+    command: ["sleep", "infinity"]
+
+  viveka-lab:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: viveka-lab:0.1.1
+    hostname: viveka-lab
+    container_name: viveka-lab
+    working_dir: /home/viveka
+    volumes:
+      - ./planted:/home/viveka/planted:ro
+    depends_on:
+      - viveka-web
+    networks:
+      - viveka
+    command: ["sleep", "infinity"]
+
+networks:
+  viveka:
+    name: viveka.lab

@@ -1,0 +1,10 @@
+name: cache write
+on: pull_request_target
+permissions: {}
+jobs:
+  test:
+    cache-mode: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - run: echo ok

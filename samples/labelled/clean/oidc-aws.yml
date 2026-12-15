@@ -1,0 +1,14 @@
+name: assume role
+on: push
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  aws:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - uses: aws-actions/configure-aws-credentials@0123456789abcdef0123456789abcdef01234567
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/viveka-lab
+          aws-region: us-east-1

@@ -1,0 +1,8 @@
+name: ref name
+on: push
+permissions: {}
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.ref_name }}"

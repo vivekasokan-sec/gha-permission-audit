@@ -1,0 +1,11 @@
+name: Example
+description: Interpolates an input into the shell
+inputs:
+  title:
+    description: Example title
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "${{ inputs.title }}"

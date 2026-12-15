@@ -1,0 +1,8 @@
+- id: gha-permission-audit
+  name: gha-permission-audit
+  description: Audit GitHub Actions workflows for permission and supply-chain risk
+  entry: gha-permission-audit
+  language: python
+  args: ["--fail-on", "high"]
+  files: '(\.github/workflows/.*\.(yml|yaml)$)|(^|/)action\.ya?ml$'
+  pass_filenames: true

@@ -1,0 +1,15 @@
+name: actions write
+on: push
+permissions:
+  actions: write
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - run: python -m pytest
+      - uses: actions/upload-artifact@0123456789abcdef0123456789abcdef01234567
+        with:
+          name: example
+          path: dist/example.txt

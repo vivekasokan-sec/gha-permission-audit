@@ -1,0 +1,17 @@
+name: boolean expressions
+on: pull_request_target
+permissions: {}
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "${{ contains(github.event.pull_request.labels.*.name, 'example') }}" = "true" ]; then
+            echo ok
+          fi
+          if [ "${{ github.event.pull_request.title == 'example' }}" = "true" ]; then
+            echo ok
+          fi
+          if [ "${{ startsWith(github.head_ref, 'example') }}" = "true" ]; then
+            echo ok
+          fi

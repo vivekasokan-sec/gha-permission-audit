@@ -1,0 +1,10 @@
+name: sha comment
+on: push
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v0 example pin
+      - run: python -m pytest

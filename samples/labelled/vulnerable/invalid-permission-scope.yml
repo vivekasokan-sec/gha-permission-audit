@@ -1,0 +1,11 @@
+name: bad scope
+on: push
+permissions:
+  contents: read
+  id-token: read
+  not-a-scope: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

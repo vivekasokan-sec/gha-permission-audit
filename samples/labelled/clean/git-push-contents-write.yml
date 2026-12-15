@@ -1,0 +1,10 @@
+name: push a branch
+on: push
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - run: git push origin HEAD:refs/heads/example-branch

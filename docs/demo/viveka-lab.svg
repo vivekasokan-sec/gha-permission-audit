@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="366" viewBox="0 0 980 366">
+<rect width="100%" height="100%" fill="#121417"/>
+<style>text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }</style>
+<text x="16" y="28" fill="#d7e0d2">viveka@viveka-lab:~$ gha-permission-audit --version</text>
+<text x="16" y="46" fill="#d7e0d2">gha-permission-audit 0.1.1</text>
+<text x="16" y="64" fill="#d7e0d2">viveka@viveka-lab:~$ gha-permission-audit planted/web/changed-files-tag.yml --fail-on none</text>
+<text x="16" y="82" fill="#d7e0d2">planted/web/changed-files-tag.yml:12:9: high: GHA-PIN-001: tj-actions/changed-files@v45.0.7 is p</text>
+<text x="16" y="100" fill="#d7e0d2">inned to a branch or tag. Tags and branches can move. Pin a full 40-character commit SHA. Onboar</text>
+<text x="16" y="118" fill="#d7e0d2">ding this workflow to .github/workflows/actions.lock is the alternative GitHub documents for ste</text>
+<text x="16" y="136" fill="#d7e0d2">p actions.</text>
+<text x="16" y="154" fill="#d7e0d2">  fix: Pin the ref to a full commit SHA, pin the image to a sha256 digest, or onboard the workfl</text>
+<text x="16" y="172" fill="#d7e0d2">ow to .github/workflows/actions.lock.</text>
+<text x="16" y="190" fill="#d7e0d2">viveka@viveka-lab:~$ python -c "import urllib.request; urllib.request.urlretrieve('http://viveka</text>
+<text x="16" y="208" fill="#d7e0d2">-web:8080/changed-files-tag.yml', '/tmp/from-web.yml')"</text>
+<text x="16" y="226" fill="#d7e0d2">viveka@viveka-lab:~$ gha-permission-audit /tmp/from-web.yml --fail-on none</text>
+<text x="16" y="244" fill="#d7e0d2">/tmp/from-web.yml:12:9: high: GHA-PIN-001: tj-actions/changed-files@v45.0.7 is pinned to a branc</text>
+<text x="16" y="262" fill="#d7e0d2">h or tag. Tags and branches can move. Pin a full 40-character commit SHA. Onboarding this workfl</text>
+<text x="16" y="280" fill="#d7e0d2">ow to .github/workflows/actions.lock is the alternative GitHub documents for step actions.</text>
+<text x="16" y="298" fill="#d7e0d2">  fix: Pin the ref to a full commit SHA, pin the image to a sha256 digest, or onboard the workfl</text>
+<text x="16" y="316" fill="#d7e0d2">ow to .github/workflows/actions.lock.</text>
+<text x="16" y="334" fill="#d7e0d2">viveka@viveka-lab:~$ exit</text>
+<text x="16" y="352" fill="#d7e0d2">exit</text>
+</svg>

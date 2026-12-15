@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gha-permission-audit"
+version = "0.1.1"
+description = "Static auditor for GitHub Actions token permissions and workflow supply-chain risk"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+authors = [{ name = "Vivek Asokan" }]
+keywords = ["github-actions", "security", "supply-chain", "sarif"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = ["ruamel.yaml==0.19.1"]
+
+[project.optional-dependencies]
+# pytest is pinned above the PYSEC-2026-1845 fix (CVE-2025-71176, pytest 9.0.3).
+dev = ["pytest==9.2.0", "mypy==2.4.1", "ruff==0.17.7"]
+
+[project.scripts]
+gha-permission-audit = "gha_permission_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gha_permission_audit = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+warn_unused_ignores = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

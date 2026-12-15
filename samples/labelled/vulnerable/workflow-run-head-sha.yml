@@ -1,0 +1,11 @@
+name: workflow run head
+on: workflow_run
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - run: make test

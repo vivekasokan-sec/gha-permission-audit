@@ -1,0 +1,5 @@
+version: 1
+workflows:
+  .github/workflows/caller.yml:
+    vivekasokan-sec/gha-permission-audit/.github/workflows/called.yml:
+      ref: v1

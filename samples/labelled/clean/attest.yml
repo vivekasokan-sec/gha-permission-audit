@@ -1,0 +1,14 @@
+name: attest
+on: push
+permissions:
+  attestations: write
+  contents: read
+  id-token: write
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - uses: actions/attest-build-provenance@0123456789abcdef0123456789abcdef01234567
+        with:
+          subject-path: dist/example.txt

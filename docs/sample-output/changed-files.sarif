@@ -1,0 +1,690 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "gha-permission-audit",
+          "version": "0.1.1",
+          "informationUri": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "rules": [
+            {
+              "id": "GHA-PERM-001",
+              "name": "Missing permissions block",
+              "shortDescription": {
+                "text": "Missing permissions block"
+              },
+              "fullDescription": {
+                "text": "With no permissions key, the job uses the enterprise, organization, or repository default. Permissive default is read and write on every scope. The file cannot see which default applies."
+              },
+              "help": {
+                "text": "Add an explicit permissions block. Set permissions: {} on the workflow and grant each job only the scopes its steps use."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-250"
+                ],
+                "owasp": [
+                  "CICD-SEC-2"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes"
+            },
+            {
+              "id": "GHA-PERM-002",
+              "name": "permissions: write-all",
+              "shortDescription": {
+                "text": "permissions: write-all"
+              },
+              "fullDescription": {
+                "text": "write-all grants write on every scope that has a write level, including contents, packages, and id-token. A job almost never needs all of them."
+              },
+              "help": {
+                "text": "Replace write-all with the scopes listed in the suggestion for each job that inherits this block."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-250"
+                ],
+                "owasp": [
+                  "CICD-SEC-2"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes"
+            },
+            {
+              "id": "GHA-PERM-003",
+              "name": "contents: write is unused",
+              "shortDescription": {
+                "text": "contents: write is unused"
+              },
+              "fullDescription": {
+                "text": "contents: write can push commits, tags, and releases. It is not required to check out or test the repository."
+              },
+              "help": {
+                "text": "Drop contents to read, or remove it, unless a step in this job pushes or publishes a release."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-250"
+                ],
+                "owasp": [
+                  "CICD-SEC-2"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes"
+            },
+            {
+              "id": "GHA-PERM-004",
+              "name": "id-token: write has no recognized OIDC consumer",
+              "shortDescription": {
+                "text": "id-token: write has no recognized OIDC consumer"
+              },
+              "fullDescription": {
+                "text": "id-token: write lets a step mint an OIDC token for a cloud role. A job that does not call a recognized OIDC action does not need it."
+              },
+              "help": {
+                "text": "Remove id-token unless this job assumes a cloud role or publishes with trusted publishing."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-250"
+                ],
+                "owasp": [
+                  "CICD-SEC-2"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes"
+            },
+            {
+              "id": "GHA-PERM-005",
+              "name": "Write scope is unused",
+              "shortDescription": {
+                "text": "Write scope is unused"
+              },
+              "fullDescription": {
+                "text": "A write scope lets the job token change that GitHub resource. The recognized steps in this job do not use it."
+              },
+              "help": {
+                "text": "Remove the unused write scope, or narrow it to read when the job only needs to read."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-250"
+                ],
+                "owasp": [
+                  "CICD-SEC-2"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes"
+            },
+            {
+              "id": "GHA-PERM-009",
+              "name": "Invalid permissions syntax",
+              "shortDescription": {
+                "text": "Invalid permissions syntax"
+              },
+              "fullDescription": {
+                "text": "GitHub accepts read-all, write-all, an empty map, or a map of documented scopes. An unknown scope or a level the scope does not have is ignored or rejected, and it is not a real grant."
+              },
+              "help": {
+                "text": "Use a scope and level from the workflow syntax reference."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-250"
+                ],
+                "owasp": [
+                  "CICD-SEC-2"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes"
+            },
+            {
+              "id": "GHA-PIN-001",
+              "name": "Action or image is not pinned to a full commit",
+              "shortDescription": {
+                "text": "Action or image is not pinned to a full commit"
+              },
+              "fullDescription": {
+                "text": "A tag or branch can be moved to a different commit, including by someone who compromises the action repository. GitHub's guidance is a full 40-character commit SHA, or a sha256 digest for a container. A workflow dependency lockfile covers step actions in workflows it lists, and does not cover reusable workflows."
+              },
+              "help": {
+                "text": "Pin the ref to a full commit SHA, pin the image to a sha256 digest, or onboard the workflow to .github/workflows/actions.lock."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-494",
+                  "CWE-829"
+                ],
+                "owasp": [
+                  "CICD-SEC-9"
+                ],
+                "attack": [
+                  "T1195.001"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions"
+            },
+            {
+              "id": "GHA-CHK-001",
+              "name": "Privileged workflow checks out and runs untrusted code",
+              "shortDescription": {
+                "text": "Privileged workflow checks out and runs untrusted code"
+              },
+              "fullDescription": {
+                "text": "pull_request_target, workflow_run, and issue_comment run with repository secrets and a token that can write. Checking out the pull request head, merge ref, or workflow_run head, and then running a build or test, executes the contributor's code in that privileged job."
+              },
+              "help": {
+                "text": "Run untrusted code in pull_request, which gets a read-only token and no secrets. If a privileged workflow must read the head, do not execute it. A same-repository guard narrows the finding; it does not make the pattern safe."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-829"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#preventing-pwn-requests"
+            },
+            {
+              "id": "GHA-CHK-002",
+              "name": "Privileged workflow checks out untrusted code",
+              "shortDescription": {
+                "text": "Privileged workflow checks out untrusted code"
+              },
+              "fullDescription": {
+                "text": "The checkout is the pull request head or another untrusted ref, but this file has no later step that runs workspace code. A later edit that adds a build step turns this into code execution."
+              },
+              "help": {
+                "text": "Check out the base ref, or move the untrusted build to a pull_request workflow."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-829"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#preventing-pwn-requests"
+            },
+            {
+              "id": "GHA-CHK-003",
+              "name": "allow-unsafe-pr-checkout is enabled",
+              "shortDescription": {
+                "text": "allow-unsafe-pr-checkout is enabled"
+              },
+              "fullDescription": {
+                "text": "actions/checkout refuses a pull_request_target job that checks out the pull request ref unless allow-unsafe-pr-checkout is true. Setting the flag turns that refusal off."
+              },
+              "help": {
+                "text": "Remove allow-unsafe-pr-checkout and keep the checkout on the base ref."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-829"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#preventing-pwn-requests"
+            },
+            {
+              "id": "GHA-CHK-004",
+              "name": "workflow_run downloads an artifact from the triggering run",
+              "shortDescription": {
+                "text": "workflow_run downloads an artifact from the triggering run"
+              },
+              "fullDescription": {
+                "text": "workflow_run can read artifacts uploaded by the workflow that triggered it. That artifact was produced by the untrusted workflow, and it is not safe to treat as trusted build input."
+              },
+              "help": {
+                "text": "Do not download or execute artifacts from the triggering run. Pass data through a reviewed path, or rebuild from the base ref."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-829"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#preventing-pwn-requests"
+            },
+            {
+              "id": "GHA-INJ-001",
+              "name": "Untrusted context is interpolated into a script",
+              "shortDescription": {
+                "text": "Untrusted context is interpolated into a script"
+              },
+              "fullDescription": {
+                "text": "GitHub substitutes ${{ }} before the shell or the github-script interpreter runs. A pull request title, body, branch name, commit message, or similar value can close the string and run as code."
+              },
+              "help": {
+                "text": "Assign the expression to an environment variable and read that variable from the script. Do not place the expression inside run."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-94"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#understanding-the-risk-of-script-injections"
+            },
+            {
+              "id": "GHA-INJ-002",
+              "name": "Composite action interpolates inputs into run",
+              "shortDescription": {
+                "text": "Composite action interpolates inputs into run"
+              },
+              "fullDescription": {
+                "text": "A composite action's inputs are chosen by the caller. Interpolating ${{ inputs.* }} into run has the same substitution problem as an untrusted workflow context when the caller passes event data."
+              },
+              "help": {
+                "text": "Pass inputs through the step env map and read the shell variable."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-94"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#understanding-the-risk-of-script-injections"
+            },
+            {
+              "id": "GHA-SEC-001",
+              "name": "Secret is interpolated into a script",
+              "shortDescription": {
+                "text": "Secret is interpolated into a script"
+              },
+              "fullDescription": {
+                "text": "Putting a secret or github.token inside run inlines the value before the shell runs. Redaction is not reliable once the value is transformed, and a privileged event makes the same script reachable from a fork."
+              },
+              "help": {
+                "text": "Pass the secret in env and reference the environment variable. Do not echo it."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-532"
+                ],
+                "owasp": [
+                  "CICD-SEC-6"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/tutorials/secure-your-github-actions-usage/security-harden-actions-usage/use-secrets-safely-and-securely-in-your-workflows"
+            },
+            {
+              "id": "GHA-SEC-002",
+              "name": "toJSON(secrets) is printed",
+              "shortDescription": {
+                "text": "toJSON(secrets) is printed"
+              },
+              "fullDescription": {
+                "text": "toJSON(secrets) serializes the secrets context. Structured data is one of the cases where GitHub's log redaction does not hold, so the values can land in the log."
+              },
+              "help": {
+                "text": "Delete the toJSON(secrets) expression. Print individual non-secret values if a debug line is required."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-532"
+                ],
+                "owasp": [
+                  "CICD-SEC-6"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/tutorials/secure-your-github-actions-usage/security-harden-actions-usage/use-secrets-safely-and-securely-in-your-workflows"
+            },
+            {
+              "id": "GHA-SEC-003",
+              "name": "Secret is in scope while untrusted code is checked out",
+              "shortDescription": {
+                "text": "Secret is in scope while untrusted code is checked out"
+              },
+              "fullDescription": {
+                "text": "A pull_request_target, workflow_run, or issue_comment job that checks out the contributor's ref still receives repository secrets. Any command that job runs can read them."
+              },
+              "help": {
+                "text": "Do not combine a secret with an untrusted checkout. Split the untrusted build into pull_request, which does not receive secrets."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-200"
+                ],
+                "owasp": [
+                  "CICD-SEC-6",
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/tutorials/secure-your-github-actions-usage/security-harden-actions-usage/use-secrets-safely-and-securely-in-your-workflows"
+            },
+            {
+              "id": "GHA-SEC-004",
+              "name": "secrets: inherit passes every secret",
+              "shortDescription": {
+                "text": "secrets: inherit passes every secret"
+              },
+              "fullDescription": {
+                "text": "secrets: inherit forwards all repository and organization secrets to the called workflow or action. The callee's file is not in this scan, so this tool cannot see which names it uses."
+              },
+              "help": {
+                "text": "Pass an explicit map of the secret names the callee needs."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-200"
+                ],
+                "owasp": [
+                  "CICD-SEC-6"
+                ],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/tutorials/secure-your-github-actions-usage/security-harden-actions-usage/use-secrets-safely-and-securely-in-your-workflows"
+            },
+            {
+              "id": "GHA-RUN-001",
+              "name": "Self-hosted runner on an untrusted trigger",
+              "shortDescription": {
+                "text": "Self-hosted runner on an untrusted trigger"
+              },
+              "fullDescription": {
+                "text": "A self-hosted runner keeps its filesystem, credentials, and network position between jobs. pull_request runs untrusted code on it. pull_request_target, issue_comment, and workflow_run can also be started by someone without write access."
+              },
+              "help": {
+                "text": "Use a GitHub-hosted runner for those events. Keep self-hosted runners for triggers that require write access, such as push to a protected branch."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-829"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners"
+            },
+            {
+              "id": "GHA-CACHE-001",
+              "name": "Low-trust trigger can write the default-branch cache",
+              "shortDescription": {
+                "text": "Low-trust trigger can write the default-branch cache"
+              },
+              "fullDescription": {
+                "text": "GitHub defaults cache-mode to read for pull_request_target, issue_comment, and workflow_run. Setting write or write-only puts those jobs back onto the default-branch cache, which a later privileged job may restore."
+              },
+              "help": {
+                "text": "Remove cache-mode, or set it to read or none, on those events."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [
+                  "CWE-829"
+                ],
+                "owasp": [
+                  "CICD-SEC-4"
+                ],
+                "attack": [
+                  "T1677"
+                ],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#cache-access-restrictions"
+            },
+            {
+              "id": "GHA-SUP-001",
+              "name": "Malformed suppression comment",
+              "shortDescription": {
+                "text": "Malformed suppression comment"
+              },
+              "fullDescription": {
+                "text": "A suppression comment has to name one or more rule IDs and a reason of at least 8 characters. Anything else is ignored and the underlying finding still reports."
+              },
+              "help": {
+                "text": "Use: # gha-permission-audit: suppress GHA-PIN-001 reason=why this is accepted"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "cwe": [],
+                "owasp": [],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "GHA-PARSE-001",
+              "name": "Workflow file is not valid YAML",
+              "shortDescription": {
+                "text": "Workflow file is not valid YAML"
+              },
+              "fullDescription": {
+                "text": "A file that does not parse cannot be checked. GitHub will also fail the workflow, but a parse error can hide a rule this tool would have reported."
+              },
+              "help": {
+                "text": "Fix the YAML. `on` is a string key; quote it only if a YAML 1.1 parser is involved. This tool parses YAML 1.2."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "cwe": [],
+                "owasp": [],
+                "attack": [],
+                "tags": [
+                  "security"
+                ]
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "GHA-PIN-001",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "tj-actions/changed-files@v45.0.7 is pinned to a branch or tag. Tags and branches can move. Pin a full 40-character commit SHA. Onboarding this workflow to .github/workflows/actions.lock is the alternative GitHub documents for step actions.\n\nFix: Pin the ref to a full commit SHA, pin the image to a sha256 digest, or onboard the workflow to .github/workflows/actions.lock."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/labelled/vulnerable/changed-files-tag.yml"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": [
+              "CWE-494",
+              "CWE-829"
+            ],
+            "owasp": [
+              "CICD-SEC-9"
+            ],
+            "attack": [
+              "T1195.001"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "suggestions": [
+          {
+            "path": "samples/labelled/vulnerable/changed-files-tag.yml",
+            "job_id": "changed",
+            "confidence": "partial",
+            "permissions": {
+              "contents": "read"
+            },
+            "reasons": [
+              "actions/checkout reads the repository (contents: read) unless a different token or ssh-key is supplied."
+            ],
+            "unknown_steps": [
+              "tj-actions/changed-files@v45.0.7"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

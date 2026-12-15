@@ -1,0 +1,10 @@
+name: env injection
+on: pull_request_target
+permissions: {}
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          EXAMPLE_TITLE: ${{ github.event.pull_request.title }}
+        run: echo "$EXAMPLE_TITLE"

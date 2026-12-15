@@ -1,0 +1,10 @@
+name: bad suppression
+on: push
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # gha-permission-audit: suppress GHA-PIN-001
+      - run: python -m pytest

@@ -1,0 +1,10 @@
+name: download artifact
+on: workflow_run
+permissions: {}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@0123456789abcdef0123456789abcdef01234567
+        with:
+          name: example

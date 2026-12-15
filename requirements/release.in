@@ -1,0 +1,4 @@
+build==1.6.1
+cyclonedx-bom==9.0.2
+ruamel.yaml==0.19.1
+setuptools==84.2.1
