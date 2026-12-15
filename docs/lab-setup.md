@@ -2,7 +2,7 @@
 
 This is the lab named in the [README](../README.md). It is three containers on a Docker network. It is not an Active Directory domain.
 
-To validate this tool, Vivek A built a 3-machine lab: an analysis workstation (`viveka-lab`), a plain HTTP server (`VIVEKA-WEB`), and a client (`VIVEKA-CL1`). The HTTP server hosts one synthetic workflow that pins `tj-actions/changed-files` to the tag `v45.0.7`. The workstation and the client each download that file and scan it. The client does not listen for connections.
+To validate this tool, I built a 3-machine lab: an analysis workstation (`viveka-lab`), a plain HTTP server (`VIVEKA-WEB`), and a client (`VIVEKA-CL1`). The HTTP server hosts one synthetic workflow that pins `tj-actions/changed-files` to the tag `v45.0.7`. The workstation and the client each download that file and scan it. The client does not listen for connections.
 
 ```mermaid
 flowchart LR

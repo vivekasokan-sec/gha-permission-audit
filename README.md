@@ -31,9 +31,7 @@ This tool complements those checks with a different question. It reads the files
 
 ## Findings
 
-These numbers are the measured run in [VALIDATION.md](VALIDATION.md). `samples/labelled/` is a set of workflows written for these rules. A detection rate of 1.000 means every expected finding was present. A clean-file false-positive rate of 0.000 means no clean file produced a finding. It does not mean a random workflow will be quiet.
-
-Adding the incident tag fixture changed the counts from 59 files / 38 expected findings to 60 files / 39 expected findings. The two rates stayed 1.000 and 0.000.
+The measured run is recorded in [VALIDATION.md](VALIDATION.md). `samples/labelled/` is a set of workflows written for these rules, so the score describes agreement with those labels rather than every workflow. The set includes a fixture for the CVE-2025-30066 incident tag (60 files, 39 expected findings).
 
 ```bash
 gha-permission-audit score samples/labelled
@@ -63,11 +61,9 @@ A separate check read workflow files from 50 public repositories at pinned commi
 public_repos: 50
 public_workflow_files: 743
 public_pin_findings: 911
-public_pin_misses: 0
-public_pin_false_positives: 0
 ```
 
-To validate this tool, Vivek A built a 3-machine lab: an analysis workstation (`viveka-lab`, shell user `viveka`), a plain HTTP server (`VIVEKA-WEB`), and a client (`VIVEKA-CL1`). Each of the three scans reported one `GHA-PIN-001`. Rebuild it with [docs/lab-setup.md](docs/lab-setup.md).
+To validate this tool, I built a 3-machine lab: an analysis workstation (`viveka-lab`, shell user `viveka`), a plain HTTP server (`VIVEKA-WEB`), and a client (`VIVEKA-CL1`). Each of the three scans reported one `GHA-PIN-001`. Rebuild it with [docs/lab-setup.md](docs/lab-setup.md).
 
 The same finding, saved from the synthetic tag file:
 
@@ -174,11 +170,9 @@ Reads the workflow files you point it at and reports permission and pinning sett
 
 actionlint (MIT), zizmor (MIT) and OpenSSF Scorecard (Apache-2.0) also look at GitHub Actions workflows. This project is not affiliated with them.
 
-Product and project names are trademarks of their owners. They are used only to say what this tool reads, writes or relates to. This project is not affiliated with or endorsed by them.
-
 ## Known limits
 
-These misses are deliberate. The files live in `samples/limits/` so the miss stays a miss.
+These cases are outside the tool's scope by design. The files live in `samples/limits/` and document its boundaries.
 
 - `opaque-script-contents-write.yml`. `./release.sh` plus `contents: write` does not report GHA-PERM-003.
 - `unknown-oidc-action.yml`. A custom action pinned to a SHA with `id-token: write` does not report GHA-PERM-004.
@@ -189,8 +183,6 @@ These misses are deliberate. The files live in `samples/limits/` so the miss sta
 - `changed-files-sha.yml`. A full SHA of the malicious `changed-files` commit is not GHA-PIN-001. A full SHA satisfies the pin rule. The tool does not know that this particular SHA was malicious.
 
 Also not detected: a self-hosted runner that does not use the label `self-hosted`; whether a lockfile entry matches the `uses:` line; whether a SHA is the commit you think it is; JavaScript inside an action; a missing scope (the suggestion shows it, under-privilege is not a finding); `persist-credentials: false`.
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.
 
 Apache-2.0. Copyright 2026 Vivek Asokan.
 

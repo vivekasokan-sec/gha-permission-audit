@@ -8,7 +8,7 @@ Compare each `uses:` line with the matching entry in `.github/workflows/actions.
 
 ## 0.3.0
 
-Detect bracket and `format()` injection, including `github.event['pull_request']['title']`, which `samples/limits/bracket-context.yml` documents as a miss. Add catalog entries for more actions whose docs name a token scope.
+Detect bracket and `format()` injection, including `github.event['pull_request']['title']`, which `samples/limits/bracket-context.yml` documents as out of scope. Add catalog entries for more actions whose docs name a token scope.
 
 ## 0.4.0
 

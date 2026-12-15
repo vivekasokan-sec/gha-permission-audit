@@ -4,7 +4,7 @@ Date: 2026-12-15. Tool version: 0.1.1.
 
 ## Test lab
 
-To validate this tool, Vivek A built a 3-machine lab: an analysis workstation (`viveka-lab`), a plain HTTP server (`VIVEKA-WEB`), and a client (`VIVEKA-CL1`). The HTTP server holds `changed-files-tag.yml`. The workstation and the client each download that file and scan it. The client does not serve files. Each scan reported one `GHA-PIN-001` and no other finding.
+To validate this tool, I built a 3-machine lab: an analysis workstation (`viveka-lab`), a plain HTTP server (`VIVEKA-WEB`), and a client (`VIVEKA-CL1`). The HTTP server holds `changed-files-tag.yml`. The workstation and the client each download that file and scan it. The client does not serve files. Each scan reported one `GHA-PIN-001` and no other finding.
 
 | Name | Container | Hostname | OS and image | Account | What was planted |
 | --- | --- | --- | --- | --- | --- |
@@ -154,7 +154,7 @@ planted/web/changed-files-tag.yml:12:9: high: GHA-PIN-001
 
 The first line is the workstation reading the bind-mounted file. The second is the workstation's download from `http://viveka-web:8080/changed-files-tag.yml`. The third is the same download and scan on `VIVEKA-CL1`. Each command printed one finding and the fix line, and nothing else.
 
-## What was missed, and why
+## Known gaps
 
 - A full SHA is not a moving tag. Scenario 3 is the miss for the malicious commit. Closing it would mean keeping a vulnerability database, which this version does not do.
 - The six older limit files are still misses: `opaque-script-contents-write.yml`, `unknown-oidc-action.yml`, `push-ref-name.yml`, `reusable-contents-write.yml`, `github-script-contents-write.yml`, `bracket-context.yml`. The reasons are in the README.

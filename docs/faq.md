@@ -34,9 +34,9 @@ actionlint (MIT), zizmor (MIT) and OpenSSF Scorecard (Apache-2.0) also look at G
 
 No. `validation/corpus.lock` is the list of repository names and commit SHAs that were read, so the count can be repeated. `validation/public-aggregate.json` is counts only. A pin finding in that total is "this `uses:` line is a tag or a branch", which is common. It is not a claim that the project was attacked.
 
-## Do I need to publish this repository to run it?
+## How do I install it?
 
-No. `python -m pip install -e ".[dev]"` from a checkout is enough. The CI badge points at `vivekasokan-sec/gha-permission-audit` for the day it is published. Until then the badge does not have a workflow run to show.
+`python -m pip install -e ".[dev]"` from a checkout is enough.
 
 ## What does the lab name mean?
 

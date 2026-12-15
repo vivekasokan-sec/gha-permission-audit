@@ -27,4 +27,3 @@ python -m pytest
 
 Dependencies are pinned in `pyproject.toml`. Change a pin on purpose, not by letting a resolver float.
 
-The author of this project is Vivek Asokan.
