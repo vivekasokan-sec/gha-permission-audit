@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Asokan
     given-names: Vivek
-version: 0.1.1
-date-released: 2026-12-15
+version: 0.1.2
+date-released: "2026-12-26"
 license: Apache-2.0
 repository-code: https://github.com/vivekasokan-sec/gha-permission-audit

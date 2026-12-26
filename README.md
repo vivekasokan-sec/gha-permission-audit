@@ -116,7 +116,7 @@ Expected output starts with `Python 3.11` or a newer `Python 3.` line. The label
 python3 -m pip install -e ".[dev]"
 ```
 
-Expected output ends with a line that contains `Successfully installed gha-permission-audit-0.1.1`.
+Expected output ends with a line that contains `Successfully installed gha-permission-audit-0.1.2`.
 
 3. From the repository root, scan the synthetic workflow that uses the moving tag from the incident above. `--fail-on none` keeps the exit code at 0 so you can read the finding.
 

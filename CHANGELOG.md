@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-26
+
+- Updated the development dependencies `ruff` to 0.17.8 and `mypy` to 2.5.0.
+
 - Docs and licence notices.
 
 ## 0.1.1 - 2026-12-15

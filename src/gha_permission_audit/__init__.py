@@ -1,6 +1,6 @@
 """Static auditor for GitHub Actions token permissions and supply-chain risk."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 AUTHORIZED_USE = (
     "Authorized use: only run this tool against systems and code you own "
